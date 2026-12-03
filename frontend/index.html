@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogPulse // Telemetry & Log Anomaly Detector</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-badge">L</span>
+            <h1 class="brand-title">LogPulse</h1>
+            <span class="tag-pill">ISOLATION FOREST</span>
+        </div>
+        <div class="status-indicator">
+            <span class="status-dot"></span>
+            <span>TELEMETRY ENGINE READY</span>
+        </div>
+    </header>
+
+    <main class="workspace">
+        <aside class="panel control-panel">
+            <div>
+                <h2 class="panel-label">1. Log Source & Sensitivity</h2>
+                <p class="panel-desc">Run simulated telemetry with injected spikes or upload a CSV log file.</p>
+            </div>
+
+            <button type="button" id="sim-btn" class="btn btn-primary">Run Simulated Telemetry</button>
+
+            <form id="csv-form" class="stack-md">
+                <label class="field-label" for="csv-file">Or Upload Telemetry CSV</label>
+                <input type="file" id="csv-file" accept=".csv" required class="file-input">
+                <button type="submit" id="csv-btn" class="btn btn-secondary">Analyze CSV Logs</button>
+            </form>
+
+            <div class="control-block">
+                <div class="label-row">
+                    <span>Contamination Rate</span>
+                    <strong id="contam-val">0.12</strong>
+                </div>
+                <input type="range" id="contam-slider" min="0.05" max="0.30" step="0.01" value="0.12" class="slider">
+                <p class="helper-note">Expected proportion of anomalous windows in the dataset.</p>
+            </div>
+        </aside>
+
+        <section class="results-column">
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span class="metric-label">Windows Scanned</span>
+                    <strong id="m-total" class="metric-value">0</strong>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Anomalies Flagged</span>
+                    <strong id="m-anomalies" class="metric-value accent-rose">0</strong>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Mean P95 Latency</span>
+                    <strong id="m-latency" class="metric-value accent-cyan">0 ms</strong>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Peak Error Rate</span>
+                    <strong id="m-errors" class="metric-value accent-amber">0%</strong>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2 class="panel-label">2. Flagged Anomaly Windows & Root Drivers</h2>
+                <div id="anomalies-list" class="stack-sm mt-12">
+                    <p class="empty-state">Click "Run Simulated Telemetry" or upload a CSV to inspect anomalies.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2 class="panel-label">3. Window Telemetry Table</h2>
+                <div class="table-wrap mt-12">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Reqs</th>
+                                <th>Err %</th>
+                                <th>Avg ms</th>
+                                <th>P95 ms</th>
+                                <th>Risk</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="windows-tbody">
+                            <tr><td colspan="7" class="empty-state">No telemetry loaded yet.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="./app.js"></script>
+</body>
+</html>
